@@ -5,12 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wedding Reception — Asra Alavi &amp; Ammar Faleel</title>
 
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffffff' stroke='%23b89348' stroke-width='3' d='M32 55S9 40.2 9 22.8C9 15.2 14.8 10 21.8 10c4.5 0 8.4 2.3 10.2 5.8C33.8 12.3 37.7 10 42.2 10 49.2 10 55 15.2 55 22.8 55 40.2 32 55 32 55z'/%3E%3C/svg%3E"
-  />
-
   <!-- Google Fonts: Arabic Calligraphy, Staggered Script, and Classic Serifs -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,15 +14,19 @@
   />
 
   <style>
+    /* =========================================================================
+       CSS VARIABLES (POPULATED AUTOMATICALLY FROM INVITE_SETTINGS)
+       ========================================================================= */
     :root {
       --bg-ivory: #faf8f3;
-      --lace-white: #ffffff;
-      --lace-cream: #f6f1e7;
+      --lace-bg: #fbf9f4;
       --forest-green: #1d4227;
       --forest-green-soft: #2e5638;
       --gold-primary: #c4a052;
-      --gold-light: #e0c787;
       --gold-dark: #9c7a32;
+      --page-bg-start: #f3ede0;
+      --page-bg-mid: #e7decb;
+      --page-bg-end: #dcd0b8;
       --shadow-card: 0 24px 60px rgba(20, 35, 24, 0.18);
     }
 
@@ -45,8 +43,12 @@
       align-items: center;
       justify-content: center;
       padding: 20px 14px;
-      background:
-        radial-gradient(circle at 20% 20%, #f3ede0 0%, #e7decb 55%, #dcd0b8 100%);
+      background: radial-gradient(
+        circle at 20% 20%,
+        var(--page-bg-start) 0%,
+        var(--page-bg-mid) 55%,
+        var(--page-bg-end) 100%
+      );
       font-family: 'Cormorant Garamond', Georgia, serif;
       color: var(--forest-green);
       -webkit-font-smoothing: antialiased;
@@ -67,19 +69,17 @@
     }
 
     /* =========================================================================
-       1. INNER INVITATION CARD (MATCHING UPLOADED DESIGN)
+       1. INNER INVITATION CARD
        ========================================================================= */
     .card-inner {
       position: relative;
       width: 100%;
       padding: 16px;
       background-color: var(--bg-ivory);
-      /* Subtle repeating geometric flower mandala background */
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d8ccb4' stroke-width='0.85' opacity='0.48'%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Ccircle cx='48' cy='48' r='22'/%3E%3Cpath d='M48 14 C55 28, 55 36, 48 48 C41 36, 41 28, 48 14 Z'/%3E%3Cpath d='M48 82 C55 68, 55 60, 48 48 C41 60, 41 68, 48 82 Z'/%3E%3Cpath d='M14 48 C28 41, 36 41, 48 48 C36 55, 28 55, 14 48 Z'/%3E%3Cpath d='M82 48 C68 41, 60 41, 48 48 C60 55, 68 55, 82 48 Z'/%3E%3Cpath d='M24 24 C36 29, 41 35, 48 48 C35 41, 29 36, 24 24 Z'/%3E%3Cpath d='M72 72 C60 67, 55 61, 48 48 C61 55, 67 60, 72 72 Z'/%3E%3Cpath d='M72 24 C67 36, 61 41, 48 48 C55 35, 60 29, 72 24 Z'/%3E%3Cpath d='M24 72 C29 60, 35 55, 48 48 C41 61, 36 67, 24 72 Z'/%3E%3Cpath d='M48 0 L96 48 L48 96 L0 48 Z' stroke-width='0.6' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E");
       background-size: 96px 96px;
     }
 
-    /* Gold Double Border Frame */
     .gold-frame {
       position: relative;
       border: 2px solid var(--gold-primary);
@@ -96,7 +96,6 @@
       pointer-events: none;
     }
 
-    /* Corner Botanical Floral Accents (White Roses & Sage Greenery) */
     .corner-floral {
       position: absolute;
       width: 155px;
@@ -116,7 +115,6 @@
       transform: rotate(180deg);
     }
 
-    /* Bismillah & Gold Tapered Rule */
     .bismillah {
       font-family: 'Amiri', serif;
       font-size: clamp(1.45rem, 4.5vw, 1.85rem);
@@ -134,7 +132,6 @@
       background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
     }
 
-    /* Host & Formal Lines */
     .host-names {
       font-family: 'Cinzel', serif;
       font-size: clamp(1.12rem, 3.6vw, 1.38rem);
@@ -155,7 +152,6 @@
       margin-bottom: 16px;
     }
 
-    /* Staggered Couple Names */
     .couple-names {
       margin: 8px 0 14px;
       padding: 0 8px;
@@ -201,7 +197,6 @@
       margin: 12px 0 18px;
     }
 
-    /* Date & Time Architecture */
     .date-block {
       margin: 10px 0 18px;
     }
@@ -251,7 +246,6 @@
       border-right: 1.8px solid var(--forest-green);
     }
 
-    /* Venue + QR Row */
     .venue-qr-row {
       display: flex;
       align-items: center;
@@ -315,7 +309,6 @@
       display: block;
     }
 
-    /* Newlyweds Dua */
     .dua-arabic {
       font-family: 'Amiri', serif;
       font-size: clamp(1.12rem, 3.4vw, 1.34rem);
@@ -326,7 +319,6 @@
       direction: rtl;
     }
 
-    /* RSVP Contact Row */
     .rsvp-footer {
       font-family: 'Cinzel', serif;
       font-size: clamp(0.76rem, 2.4vw, 0.9rem);
@@ -348,7 +340,7 @@
     }
 
     /* =========================================================================
-       2. SLIDING WHITE LACE COVER (SLIDES DOWN / OFF ON TOUCH OR CLICK)
+       2. SLIDING WHITE LACE COVER
        ========================================================================= */
     .lace-cover {
       position: absolute;
@@ -363,8 +355,7 @@
       justify-content: center;
       padding: 28px 22px;
       text-align: center;
-      background-color: #fbf9f4;
-      /* Intricate White & Champagne Lace Filigree Pattern */
+      background-color: var(--lace-bg);
       background-image:
         radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.92) 0%, rgba(246, 240, 228, 0.85) 100%),
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c4a052' stroke-width='0.9'%3E%3Ccircle cx='40' cy='40' r='34' stroke-dasharray='2 3'/%3E%3Ccircle cx='40' cy='40' r='24'/%3E%3Ccircle cx='40' cy='40' r='12' stroke-dasharray='1.5 2'/%3E%3Ccircle cx='0' cy='0' r='16'/%3E%3Ccircle cx='80' cy='0' r='16'/%3E%3Ccircle cx='0' cy='80' r='16'/%3E%3Ccircle cx='80' cy='80' r='16'/%3E%3Cpath d='M40 6 L44 16 L40 26 L36 16 Z M40 54 L44 64 L40 74 L36 64 Z M6 40 L16 36 L26 40 L16 44 Z M54 40 L64 36 L74 40 L64 44 Z'/%3E%3C/g%3E%3C/svg%3E");
@@ -375,7 +366,6 @@
       will-change: transform;
     }
 
-    /* Decorative Scalloped Lace Border Inside the Cover */
     .lace-border-frame {
       position: absolute;
       inset: 14px;
@@ -399,7 +389,6 @@
       border: 1px solid rgba(196, 160, 82, 0.55);
     }
 
-    /* Center Emblem on the Lace Sleeve */
     .lace-medallion {
       position: relative;
       z-index: 2;
@@ -465,7 +454,6 @@
       color: var(--forest-green);
     }
 
-    /* Slide Prompt Pill at Bottom of Lace Sleeve */
     .slide-prompt {
       position: relative;
       z-index: 2;
@@ -493,17 +481,18 @@
       50% { transform: translateY(5px); }
     }
 
-    /* Open State: Lace Cover Slides Down & Fades Out */
     .invitation-stage.is-open .lace-cover {
       transform: translateY(105%);
       opacity: 0;
       pointer-events: none;
     }
 
-    /* Subtle Re-close Sleeve Button Below Card */
+    /* =========================================================================
+       3. BOTTOM CONTROLS (RE-CLOSE SLEEVE & MUSIC TOGGLE)
+       ========================================================================= */
     .reclose-btn {
       margin-top: 14px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--gold-primary);
       color: var(--forest-green);
       font-family: 'Cinzel', serif;
@@ -527,9 +516,43 @@
       opacity: 1;
       pointer-events: auto;
     }
+
+    #audio-toggle {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 30;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-primary);
+      background: rgba(29, 66, 39, 0.85);
+      color: var(--bg-ivory);
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease 0.4s, background-color 0.2s ease;
+    }
+
+    #audio-toggle:hover {
+      background: var(--forest-green-soft);
+    }
+
+    #audio-toggle.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
   </style>
 </head>
 <body>
+
+  <!-- Background Audio -->
+  <audio id="bg-music" loop preload="auto"></audio>
 
   <div class="invitation-stage" id="invitation-stage">
 
@@ -546,14 +569,18 @@
       <div class="lace-border-frame" aria-hidden="true"></div>
 
       <div class="lace-medallion">
-        <div class="cover-subtitle">Wedding Reception</div>
-        <div class="cover-initials">A <span>&amp;</span> A</div>
+        <div class="cover-subtitle" id="cfg-cover-subtitle"></div>
+        <div class="cover-initials">
+          <span id="cfg-cover-initial-1" style="font-family: inherit; font-size: inherit; font-style: normal; color: inherit; margin: 0;"></span>
+          <span>&amp;</span>
+          <span id="cfg-cover-initial-2" style="font-family: inherit; font-size: inherit; font-style: normal; color: inherit; margin: 0;"></span>
+        </div>
         <div class="cover-date-rule"></div>
-        <div class="cover-date">16 &bull; 01 &bull; 2027</div>
+        <div class="cover-date" id="cfg-cover-date"></div>
       </div>
 
       <div class="slide-prompt">
-        <span>Tap or Slide to Open</span>
+        <span id="cfg-cover-prompt"></span>
         <span aria-hidden="true">&#8595;</span>
       </div>
     </div>
@@ -571,7 +598,6 @@
             <stop offset="100%" stop-color="#ded6c6" />
           </radialGradient>
         </defs>
-        <!-- Eucalyptus & Sage Leaves -->
         <g fill="#5b6e58" opacity="0.9">
           <path d="M110 8 C92 14, 78 26, 72 34 C86 34, 100 24, 110 8 Z" />
           <path d="M135 12 C116 24, 104 42, 102 55 C116 48, 128 32, 135 12 Z" />
@@ -583,7 +609,6 @@
           <path d="M186 52 C164 62, 152 78, 148 92 C164 84, 178 68, 186 52 Z" />
           <path d="M164 56 C146 68, 138 86, 138 100 C152 90, 160 72, 164 56 Z" />
         </g>
-        <!-- Fern Sprig -->
         <path d="M192 64 C188 95, 190 125, 194 152" stroke="#6b7e66" stroke-width="1.5" fill="none" />
         <g fill="#6b7e66">
           <ellipse cx="187" cy="82" rx="6" ry="2.2" transform="rotate(-28 187 82)" />
@@ -593,14 +618,12 @@
           <ellipse cx="188" cy="114" rx="6" ry="2.2" transform="rotate(-28 188 114)" />
           <ellipse cx="195" cy="120" rx="6" ry="2.2" transform="rotate(28 195 120)" />
         </g>
-        <!-- Main White Rose -->
         <g transform="translate(154, 34)">
           <circle cx="0" cy="0" r="30" fill="url(#petalGrad)" stroke="#d6cebe" stroke-width="0.8" />
           <path d="M-24 -6 C-26 -24, -4 -28, 6 -16 C18 -26, 30 -10, 20 6 C28 20, 8 30, -4 20 C-18 28, -30 12, -24 -6 Z" fill="url(#petalGrad)" stroke="#cfc6b4" stroke-width="0.8" />
           <path d="M-15 -4 C-16 -16, -2 -18, 4 -10 C12 -16, 20 -6, 13 4 C18 13, 5 20, -3 13 C-12 18, -19 8, -15 -4 Z" fill="#ffffff" stroke="#d8d0c0" stroke-width="0.8" />
           <path d="M-7 -2 C-8 -8, 2 -10, 6 -4 C10 2, 4 9, -2 7 C-8 6, -9 1, -7 -2 Z" fill="#efe9dc" stroke="#cfc5b2" stroke-width="0.8" />
         </g>
-        <!-- Secondary Rose Bud -->
         <g transform="translate(116, 16) scale(0.62)">
           <circle cx="0" cy="0" r="24" fill="url(#petalGrad)" stroke="#d6cebe" stroke-width="1" />
           <path d="M-14 -4 C-14 -16, 4 -18, 10 -8 C16 2, 8 15, -4 13 C-14 11, -16 2, -14 -4 Z" fill="#ffffff" stroke="#d4ccb9" stroke-width="1" />
@@ -710,9 +733,9 @@
         <!-- Newlyweds Dua -->
         <div class="dua-arabic" id="cfg-dua"></div>
 
-        <!-- RSVP Numbers -->
+        <!-- RSVP Contact Row -->
         <div class="rsvp-footer">
-          RSVP:
+          <span id="cfg-rsvp-label"></span>
           <a id="cfg-phone-1" href="#"></a>
           &nbsp;|&nbsp;
           <a id="cfg-phone-2" href="#"></a>
@@ -721,68 +744,191 @@
     </main>
   </div>
 
-  <button type="button" class="reclose-btn" id="reclose-btn" onclick="closeLaceCover()">
-    Close Lace Cover
-  </button>
+  <!-- Re-close Lace Cover Button -->
+  <button type="button" class="reclose-btn" id="reclose-btn" onclick="closeLaceCover()"></button>
+
+  <!-- Music Mute / Play Toggle -->
+  <button type="button" id="audio-toggle" onclick="toggleAudio()"></button>
 
   <script>
     /* =========================================================================
-       EDITABLE INVITATION SETTINGS
+       SINGLE UNIFIED SETTINGS SECTION — EDIT EVERYTHING HERE
        ========================================================================= */
-    const CARD_SETTINGS = {
-      bismillah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-      hosts: "MR & MRS ALAVI",
-      formalLines: "REQUEST THE HONOUR OF YOUR<br>PRESENCE AT THE WEDDING RECEPTION<br>OF THEIR DAUGHTER",
-      brideName: "Asra Alavi",
-      groomName: "Ammar Faleel",
-      groomParents: "SON OF LATE ENG. FALEEL &amp;<br>MRS FALEEL",
-      month: "JANUARY",
-      dayOfWeek: "SATURDAY",
-      dayNumber: "16",
-      timeText: "FROM 12:30 PM",
-      year: "2027",
-      venueHtml: "at Namal Guest House<br>Bandarawela",
-      mapUrl: "https://maps.google.com/?q=Namal+Guest+House+Bandarawela",
-      duaArabic: "بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
-      phone1Display: "0772190458",
-      phone1Tel: "+94772190458",
-      phone2Display: "0712686054",
-      phone2Tel: "+94712686054"
+    const INVITE_SETTINGS = {
+      // 1. THEME COLORS
+      colors: {
+        cardIvory: "#faf8f3",
+        laceBackground: "#fbf9f4",
+        forestGreen: "#1d4227",
+        forestGreenSoft: "#2e5638",
+        goldPrimary: "#c4a052",
+        goldDark: "#9c7a32",
+        pageGradientStart: "#f3ede0",
+        pageGradientMid: "#e7decb",
+        pageGradientEnd: "#dcd0b8"
+      },
+
+      // 2. LACE SLEEVE COVER SETTINGS
+      cover: {
+        subtitle: "Wedding Reception",
+        firstInitial: "A",
+        secondInitial: "A",
+        dateDisplay: "16 • 01 • 2027",
+        promptText: "Tap or Slide to Open",
+        recloseButtonText: "Close Lace Cover"
+      },
+
+      // 3. INNER INVITATION TEXT & DETAILS
+      content: {
+        bismillah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+        hosts: "MR & MRS ALAVI",
+        formalLines: "REQUEST THE HONOUR OF YOUR<br>PRESENCE AT THE WEDDING RECEPTION<br>OF THEIR DAUGHTER",
+        brideName: "Asra Alavi",
+        groomName: "Ammar Faleel",
+        groomParents: "SON OF LATE ENG. FALEEL &amp;<br>MRS FALEEL",
+        month: "JANUARY",
+        dayOfWeek: "SATURDAY",
+        dayNumber: "16",
+        timeText: "FROM 12:30 PM",
+        year: "2027",
+        venueHtml: "at Namal Guest House<br>Bandarawela",
+        mapUrl: "https://maps.google.com/?q=Namal+Guest+House+Bandarawela",
+        duaArabic: "بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+        rsvpLabel: "RSVP: ",
+        phone1Display: "0772190458",
+        phone1Tel: "+94772190458",
+        phone2Display: "0712686054",
+        phone2Tel: "+94712686054"
+      },
+
+      // 4. BACKGROUND MUSIC & QR CODE SETTINGS
+      media: {
+        enableMusic: true,
+        songUrl: "Saraha.mp3",
+        volume: 0.6,
+        muteLabel: "Mute Music",
+        playLabel: "Play Music",
+        showQrCode: true
+      }
     };
 
     /* =========================================================================
-       POPULATE CONTENT & QR CODE
+       APPLY SETTINGS TO CSS, CONTENT, QR CODE & AUDIO
        ========================================================================= */
-    function initInvitation() {
-      document.getElementById("cfg-bismillah").textContent = CARD_SETTINGS.bismillah;
-      document.getElementById("cfg-hosts").textContent = CARD_SETTINGS.hosts;
-      document.getElementById("cfg-formal-lines").innerHTML = CARD_SETTINGS.formalLines;
-      document.getElementById("cfg-bride").textContent = CARD_SETTINGS.brideName;
-      document.getElementById("cfg-groom").textContent = CARD_SETTINGS.groomName;
-      document.getElementById("cfg-groom-parents").innerHTML = CARD_SETTINGS.groomParents;
-      document.getElementById("cfg-month").textContent = CARD_SETTINGS.month;
-      document.getElementById("cfg-day-name").textContent = CARD_SETTINGS.dayOfWeek;
-      document.getElementById("cfg-day-num").textContent = CARD_SETTINGS.dayNumber;
-      document.getElementById("cfg-time").textContent = CARD_SETTINGS.timeText;
-      document.getElementById("cfg-year").textContent = CARD_SETTINGS.year;
-      document.getElementById("cfg-venue").innerHTML = CARD_SETTINGS.venueHtml;
-      document.getElementById("cfg-dua").textContent = CARD_SETTINGS.duaArabic;
+    const audio = document.getElementById("bg-music");
+    const audioBtn = document.getElementById("audio-toggle");
+
+    function applySettings() {
+      const root = document.documentElement;
+      const { colors, cover, content, media } = INVITE_SETTINGS;
+
+      // Apply Colors
+      root.style.setProperty("--bg-ivory", colors.cardIvory);
+      root.style.setProperty("--lace-bg", colors.laceBackground);
+      root.style.setProperty("--forest-green", colors.forestGreen);
+      root.style.setProperty("--forest-green-soft", colors.forestGreenSoft);
+      root.style.setProperty("--gold-primary", colors.goldPrimary);
+      root.style.setProperty("--gold-dark", colors.goldDark);
+      root.style.setProperty("--page-bg-start", colors.pageGradientStart);
+      root.style.setProperty("--page-bg-mid", colors.pageGradientMid);
+      root.style.setProperty("--page-bg-end", colors.pageGradientEnd);
+
+      // Apply Cover Text
+      document.getElementById("cfg-cover-subtitle").textContent = cover.subtitle;
+      document.getElementById("cfg-cover-initial-1").textContent = cover.firstInitial;
+      document.getElementById("cfg-cover-initial-2").textContent = cover.secondInitial;
+      document.getElementById("cfg-cover-date").textContent = cover.dateDisplay;
+      document.getElementById("cfg-cover-prompt").textContent = cover.promptText;
+      document.getElementById("reclose-btn").textContent = cover.recloseButtonText;
+
+      // Apply Card Content
+      document.getElementById("cfg-bismillah").textContent = content.bismillah;
+      document.getElementById("cfg-hosts").textContent = content.hosts;
+      document.getElementById("cfg-formal-lines").innerHTML = content.formalLines;
+      document.getElementById("cfg-bride").textContent = content.brideName;
+      document.getElementById("cfg-groom").textContent = content.groomName;
+      document.getElementById("cfg-groom-parents").innerHTML = content.groomParents;
+      document.getElementById("cfg-month").textContent = content.month;
+      document.getElementById("cfg-day-name").textContent = content.dayOfWeek;
+      document.getElementById("cfg-day-num").textContent = content.dayNumber;
+      document.getElementById("cfg-time").textContent = content.timeText;
+      document.getElementById("cfg-year").textContent = content.year;
+      document.getElementById("cfg-venue").innerHTML = content.venueHtml;
+      document.getElementById("cfg-dua").textContent = content.duaArabic;
+      document.getElementById("cfg-rsvp-label").textContent = content.rsvpLabel;
 
       const mapLink = document.getElementById("cfg-map-link");
       const qrLink = document.getElementById("cfg-qr-link");
       const qrImg = document.getElementById("cfg-qr-img");
 
-      mapLink.href = CARD_SETTINGS.mapUrl;
-      qrLink.href = CARD_SETTINGS.mapUrl;
-      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=1d4227&bgcolor=ffffff&data=${encodeURIComponent(CARD_SETTINGS.mapUrl)}`;
+      mapLink.href = content.mapUrl;
+      if (media.showQrCode) {
+        const cleanHex = colors.forestGreen.replace("#", "");
+        qrLink.href = content.mapUrl;
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=${cleanHex}&bgcolor=ffffff&data=${encodeURIComponent(content.mapUrl)}`;
+      } else {
+        qrLink.style.display = "none";
+      }
 
       const p1 = document.getElementById("cfg-phone-1");
-      p1.textContent = CARD_SETTINGS.phone1Display;
-      p1.href = `tel:${CARD_SETTINGS.phone1Tel}`;
+      p1.textContent = content.phone1Display;
+      p1.href = `tel:${content.phone1Tel}`;
 
       const p2 = document.getElementById("cfg-phone-2");
-      p2.textContent = CARD_SETTINGS.phone2Display;
-      p2.href = `tel:${CARD_SETTINGS.phone2Tel}`;
+      p2.textContent = content.phone2Display;
+      p2.href = `tel:${content.phone2Tel}`;
+
+      // Apply Music Settings
+      if (media.enableMusic && media.songUrl && media.songUrl.trim() !== "") {
+        audio.src = media.songUrl.trim();
+        audio.volume = media.volume ?? 0.6;
+        audio.load();
+        audioBtn.textContent = media.playLabel;
+      } else {
+        audioBtn.style.display = "none";
+      }
+    }
+
+    /* =========================================================================
+       AUDIO PLAYBACK CONTROLS
+       ========================================================================= */
+    function startMusic() {
+      const { media } = INVITE_SETTINGS;
+      if (!media.enableMusic || !audio.src) return;
+
+      audioBtn.classList.add("visible");
+      if (!audio.paused) return;
+
+      try {
+        audio.volume = media.volume ?? 0.6;
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              audioBtn.textContent = media.muteLabel;
+            })
+            .catch(() => {
+              audioBtn.textContent = media.playLabel;
+            });
+        }
+      } catch (err) {
+        audioBtn.textContent = media.playLabel;
+      }
+    }
+
+    function toggleAudio() {
+      const { media } = INVITE_SETTINGS;
+      try {
+        if (audio.paused) {
+          audio.volume = media.volume ?? 0.6;
+          audio.play().then(() => {
+            audioBtn.textContent = media.muteLabel;
+          }).catch(() => {});
+        } else {
+          audio.pause();
+          audioBtn.textContent = media.playLabel;
+        }
+      } catch (err) {}
     }
 
     /* =========================================================================
@@ -795,6 +941,7 @@
     function openLaceCover() {
       stage.classList.add("is-open");
       recloseBtn.classList.add("visible");
+      startMusic();
     }
 
     function closeLaceCover() {
@@ -802,10 +949,8 @@
       recloseBtn.classList.remove("visible");
     }
 
-    // Click / Tap to slide open
     laceCover.addEventListener("click", openLaceCover);
 
-    // Keyboard accessibility (Enter / Space)
     laceCover.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -813,7 +958,6 @@
       }
     });
 
-    // Touch drag / swipe gesture on mobile devices
     let touchStartY = 0;
     let touchStartX = 0;
 
@@ -836,13 +980,13 @@
       laceCover.style.transition = "";
       laceCover.style.transform = "";
 
-      // Open on downward swipe > 35px or a tap
       if (deltaY > 35 || (Math.abs(deltaY) < 12 && deltaX < 12)) {
         openLaceCover();
       }
     });
 
-    initInvitation();
+    applySettings();
   </script>
 </body>
 </html>
+```[cite: 3]
